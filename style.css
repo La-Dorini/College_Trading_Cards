@@ -1,0 +1,472 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --navy: #102a43;
+    --dark-navy: #081c2c;
+    --cream: #fff7fa;
+    --gold: #c9a45c;
+    --white: #ffffff;
+    --muted: #718096;
+}
+
+body {
+    font-family: "DM Sans", sans-serif;
+    background:
+        radial-gradient(circle at 10% 10%, rgba(201, 164, 92, 0.12), transparent 30%),
+        radial-gradient(circle at 90% 90%, rgba(16, 42, 67, 0.12), transparent 30%),
+        var(--cream);
+    color: var(--navy);
+    min-height: 100vh;
+}
+
+/* Decorative background */
+
+body::before {
+    content: "";
+    position: fixed;
+    width: 350px;
+    height: 350px;
+    border: 1px solid rgba(16, 42, 67, 0.08);
+    border-radius: 50%;
+    top: -150px;
+    right: -100px;
+    pointer-events: none;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    width: 250px;
+    height: 250px;
+    border: 1px solid rgba(201, 164, 92, 0.12);
+    border-radius: 50%;
+    bottom: -120px;
+    left: -80px;
+    pointer-events: none;
+}
+
+/* HEADER */
+
+header {
+    text-align: center;
+    padding: 75px 20px 45px;
+    animation: fadeDown 0.8s ease both;
+}
+
+.subtitle {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    color: var(--gold);
+    margin-bottom: 16px;
+}
+
+h1 {
+    font-family: "Playfair Display", serif;
+    font-size: clamp(38px, 6vw, 64px);
+    line-height: 1.1;
+    color: var(--navy);
+    margin-bottom: 18px;
+}
+
+.intro {
+    max-width: 580px;
+    margin: auto;
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+/* CARDS CONTAINER */
+
+#cards-container {
+    width: min(1150px, 92%);
+    margin: 15px auto 80px;
+
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 35px;
+}
+
+/* CARD WRAPPER */
+
+.card-wrapper {
+    height: 480px;
+    perspective: 1200px;
+    animation: cardAppear 0.8s ease both;
+}
+
+.card-wrapper:nth-child(2) {
+    animation-delay: 0.1s;
+}
+
+.card-wrapper:nth-child(3) {
+    animation-delay: 0.2s;
+}
+
+.card-wrapper:nth-child(4) {
+    animation-delay: 0.3s;
+}
+
+/* TRADING CARD */
+
+.trading-card {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* Flip on hover */
+
+.card-wrapper:hover .trading-card,
+.card-wrapper.flipped .trading-card {
+    transform: rotateY(180deg);
+}
+
+/* BOTH SIDES */
+
+.card-face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+
+    border-radius: 24px;
+    overflow: hidden;
+
+    box-shadow:
+        0 25px 60px rgba(8, 28, 44, 0.18),
+        0 5px 15px rgba(8, 28, 44, 0.08);
+}
+
+/* FRONT */
+
+.card-front {
+    background: white;
+    border: 7px solid white;
+}
+
+.card-image {
+    height: calc(100% - 58px);
+    position: relative;
+    overflow: hidden;
+}
+
+.card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+
+    transition: transform 0.8s ease;
+}
+
+.card-wrapper:hover .card-image img {
+    transform: scale(1.06);
+}
+
+/* Image darkening */
+
+.image-shade {
+    position: absolute;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            to bottom,
+            rgba(8, 28, 44, 0.15),
+            transparent 45%,
+            rgba(8, 28, 44, 0.85)
+        );
+}
+
+/* CARD NUMBER */
+
+.card-number {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+
+    width: 46px;
+    height: 46px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, 0.92);
+    color: var(--navy);
+
+    font-size: 13px;
+    font-weight: 700;
+
+    backdrop-filter: blur(5px);
+}
+
+/* NSUT BADGE */
+
+.nsut-badge {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+
+    padding: 8px 13px;
+
+    border: 1px solid rgba(255,255,255,0.7);
+    border-radius: 20px;
+
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+
+    background: rgba(8, 28, 44, 0.45);
+    backdrop-filter: blur(8px);
+}
+
+/* FRONT TITLE */
+
+.front-title {
+    position: absolute;
+    bottom: 25px;
+    left: 25px;
+    right: 25px;
+
+    color: white;
+}
+
+.front-title span {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    opacity: 0.8;
+}
+
+.front-title h2 {
+    font-family: "Playfair Display", serif;
+    font-size: 34px;
+    margin-top: 5px;
+}
+
+/* FRONT FOOTER */
+
+.card-footer {
+    height: 58px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 18px;
+
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+
+    color: var(--navy);
+}
+
+/* BACK */
+
+.card-back {
+    background:
+        radial-gradient(
+            circle at top right,
+            rgba(201, 164, 92, 0.16),
+            transparent 35%
+        ),
+        var(--dark-navy);
+
+    color: white;
+
+    transform: rotateY(180deg);
+
+    border: 1px solid rgba(201, 164, 92, 0.5);
+}
+
+.back-content {
+    height: 100%;
+
+    padding: 30px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    position: relative;
+}
+
+/* BACK TOP */
+
+.back-top {
+    position: absolute;
+    top: 25px;
+    left: 28px;
+    right: 28px;
+
+    display: flex;
+    justify-content: space-between;
+
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+
+    color: var(--gold);
+}
+
+/* ICON */
+
+.back-icon {
+    width: 58px;
+    height: 58px;
+
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: var(--gold);
+    font-size: 24px;
+
+    margin-bottom: 20px;
+}
+
+.back-label {
+    font-size: 9px;
+    letter-spacing: 3px;
+    font-weight: 700;
+    color: var(--gold);
+
+    margin-bottom: 10px;
+}
+
+.back-content h2 {
+    font-family: "Playfair Display", serif;
+    font-size: 34px;
+    margin-bottom: 15px;
+}
+
+.gold-line {
+    width: 45px;
+    height: 2px;
+    background: var(--gold);
+    margin-bottom: 22px;
+}
+
+.description {
+    max-width: 390px;
+
+    font-size: 15px;
+    line-height: 1.7;
+
+    color: rgba(255,255,255,0.78);
+}
+
+.flip-hint {
+    position: absolute;
+    bottom: 22px;
+
+    font-size: 9px;
+    letter-spacing: 2px;
+
+    color: rgba(255,255,255,0.45);
+}
+
+.flip-hint span {
+    color: var(--gold);
+    font-size: 14px;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 30px 20px 45px;
+
+    font-size: 11px;
+    letter-spacing: 2px;
+
+    color: var(--muted);
+}
+
+/* ANIMATIONS */
+
+@keyframes fadeDown {
+    from {
+        opacity: 0;
+        transform: translateY(-25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes cardAppear {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 750px) {
+
+    header {
+        padding: 55px 20px 35px;
+    }
+
+    #cards-container {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .card-wrapper {
+        height: 450px;
+    }
+
+    .front-title h2,
+    .back-content h2 {
+        font-size: 29px;
+    }
+}
+
+@media (max-width: 450px) {
+
+    .card-wrapper {
+        height: 420px;
+    }
+
+    .back-content {
+        padding: 22px;
+    }
+
+    .description {
+        font-size: 14px;
+    }
+}
